@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUR 3RDD CHRISTMASUU</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px 16px 120px;overflow-x:hidden;background:radial-gradient(circle at 50% 20%,#fff0f5,#ffc2d9 55%,#f48fb1);color:#5c0f30;font:600 1.1rem/1.5 Nunito,sans-serif;text-align:center}
+h1{font:800 clamp(1.2rem,5.5vw,1.9rem)/1.25 Nunito,sans-serif;margin-bottom:6px;padding:0 10px;overflow-wrap:anywhere}
+.card{position:relative;z-index:2;width:100%;max-width:340px;background:#fff8fb;border:3px solid #f48fb1;border-radius:90px 90px 28px 28px;padding:36px 20px 24px;box-shadow:0 14px 34px #c2185b40}
+.card h1{font-size:1.35rem;padding:0}
+.dots{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid #c2185b}
+.dot.on{background:#c2185b}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;justify-items:center}
+button{width:64px;height:64px;border:0;border-radius:50%;background:#ffd6e6;color:#5c0f30;font:800 1.5rem Nunito,sans-serif;cursor:pointer}
+button:active{background:#f48fb1}
+button:focus-visible{outline:3px solid #2e7d52}
+#msg{min-height:1.4em;margin-top:12px;font-weight:700}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.tulips{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:flex-end;pointer-events:none}
+.tulip{position:relative;width:30px;height:110px}
+.tulip::before{content:"";position:absolute;top:0;width:30px;height:36px;background:var(--c);border-radius:0 0 50% 50%;clip-path:polygon(0 0,25% 25%,50% 0,75% 25%,100% 0,100% 100%,0 100%)}
+.tulip::after{content:"";position:absolute;top:36px;left:13px;bottom:0;width:4px;background:#2e7d52}
+.snow{position:fixed;top:-40px;color:#fff;pointer-events:none;animation:fall linear infinite}
+.gift{width:22px;height:20px;border-radius:3px;background:linear-gradient(90deg,transparent 9px,#fff 9px 13px,transparent 13px),#e91e63}
+.gift::before{content:"";position:absolute;top:-6px;left:4px;width:14px;height:6px;border:2px solid #fff;border-radius:50%}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}.shake{animation:none}}
+#gift{position:fixed;inset:0;z-index:3}
+#gift h1{position:absolute;top:10px;left:0;right:0}
+#trail{width:100%;height:100%}
+#path{fill:none;stroke:#fff;stroke-width:14;stroke-linecap:round;filter:drop-shadow(0 0 8px #e91e63)}
+#head{fill:#e91e63;stroke:#fff;stroke-width:4}
+.photo{position:absolute;width:min(30vw,14vh,160px);padding:6px 6px 4px;background:#fff;box-shadow:0 8px 20px #8a1c4a55;cursor:pointer;transform:translate(-50%,-50%) rotate(var(--r));animation:pop .6s cubic-bezier(.2,1.6,.4,1) backwards}
+.photo div{aspect-ratio:1;background:#ffd6e6 center/cover;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.photo,.walk figure{font-size:.65rem;line-height:1.25;overflow-wrap:anywhere}
+@keyframes pop{from{scale:0;opacity:0}}
+.bar{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:10}
+.bar label{background:#c2185b;color:#fff;padding:8px 16px;border-radius:30px;cursor:pointer;font-size:.95rem}
+#finale{position:fixed;inset:0;z-index:5;background:linear-gradient(#3d0a2a,#8e2458 70%,#d9638f)}
+#finale h1{position:absolute;top:14px;left:0;right:0;color:#fff}
+#fw,#scene{position:absolute;inset:0;width:100%;height:100%}
+#bouquet{animation:rise 3s cubic-bezier(.2,.7,.2,1) backwards}
+.grow{transform-box:fill-box;transform-origin:center bottom;animation:grow 1.4s cubic-bezier(.3,1.3,.5,1) backwards}
+@keyframes rise{from{transform:translateY(600px)}}
+@keyframes grow{from{transform:scale(0);opacity:0}}
+#letter,#music{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#ffd1e3;padding:16px}
+.hide,#letter.hide,#music.hide,#actions.hide,#zoom.hide{display:none}
+.pill{width:auto;height:auto;border-radius:30px;background:#c2185b;color:#fff;font:800 .95rem Nunito,sans-serif;padding:10px 18px;cursor:pointer}
+#actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#env{position:relative;width:min(92vw,480px);height:min(62vw,320px);margin-top:80px;cursor:pointer;animation:grow .9s backwards;perspective:800px}
+#front,#flap,#paper{position:absolute;left:0;right:0}
+#env::before{content:"";position:absolute;inset:0;background:#d9638f;border-radius:10px}
+#front{top:0;bottom:0;background:#f48fb1;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2;border-radius:10px}
+#flap{top:0;height:60%;background:#ec6a9c;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s,z-index 0s .4s;z-index:3}
+#seal{position:absolute;top:48%;left:50%;translate:-50% 0;font-size:2.6rem;z-index:4}
+#paper{left:5%;right:5%;top:8%;height:84%;background:#fffdf8;z-index:1;padding:18px;transition:all .9s .5s;white-space:pre-line;overflow:auto;overflow-wrap:anywhere;font-size:1rem;box-shadow:0 4px 14px #0003}
+.open #flap{transform:rotateX(180deg);z-index:0}
+.open #seal{display:none}
+.open #paper{top:-40%}
+#env.read{height:min(65vh,560px);margin-top:0;flex:none}
+.read #front,.read #flap,#env.read::before{display:none}
+.read #paper{top:0;left:0;right:0;height:100%}
+.strip{width:100vw;flex:none;overflow:hidden;padding:14px 0 8px;border-bottom:6px dashed #fff}
+.walk{display:flex;width:max-content;animation:walk 24s linear infinite}
+.walk figure{width:min(150px,20vh);cursor:pointer;margin:0 12px;padding:8px;background:#fff;animation:bob .8s ease-in-out infinite alternate}
+.walk div{aspect-ratio:1;background:#ffd6e6 center/cover}
+@keyframes walk{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes bob{to{transform:translateY(-12px) rotate(3deg)}}
+.wide figure{width:min(240px,32vh)}
+.wide .walk div{aspect-ratio:16/9}
+.wide .walk{animation-duration:30s}
+#music{gap:8px;overflow-y:auto;justify-content:safe center}
+#yt iframe{width:min(90vw,320px);height:min(50.6vw,180px);border:0;border-radius:12px}
+#zoom{position:fixed;inset:0;z-index:20;background:#2a0719ee;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer}
+#zoom img{width:96vw;height:85vh;object-fit:contain;animation:grow .4s backwards}
+</style>
+</head>
+<body>
+<main class="card" id="lock">
+  <h1>MERRYY 3RD CHRISTMAS MY BONN<br>MY BABY MY LOVE 🎄</h1>
+  <p>ENTER 4-DIGIT CODEE (HINT: MY BON BDAY)</p>
+  <div class="dots" id="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+  <div class="pad" id="pad"></div>
+  <p id="msg" aria-live="polite"></p>
+</main>
+<section class="hide" id="gift">
+  <h1>YIEE OUR PROGRESSION PICS DIS CHRISTAMSS 💕</h1>
+  <svg id="trail"><path id="path"/><circle id="head" r="10"/></svg>
+  <div class="bar"><label id="next" class="hide">NEXTUUUU ➜</label><label id="replay">BALIKK</label></div>
+</section>
+<section class="hide" id="finale">
+  <canvas id="fw"></canvas>
+  <h1>TEHEE MERRY CHRISTMAS MY SWEETHEART! 🌷</h1>
+  <svg id="scene" viewBox="0 0 400 600" preserveAspectRatio="xMidYMax meet"></svg>
+</section>
+<section class="hide" id="letter">
+  <div id="env"><div id="paper"></div><div id="front"></div><div id="flap"></div><span id="seal">💗</span></div>
+  <p id="hint"></p>
+  <div id="actions" class="hide">
+    <button class="pill" id="saveB">SAVE BOQUET</button>
+    <button class="pill" id="saveL">SAVE MIN LETTER</button>
+    <button class="pill" id="toMusic">NEXTUU ➜</button>
+  </div>
+</section>
+<section class="hide" id="music">
+  <h1>OOURR DILAW SONG WITH COUPONS/PICS HEHEHSHE 🎶</h1>
+  <button class="pill" id="playBtn">STOPP PAUSE</button>
+  <div><button class="pill" id="back">← BALIKK</button> <button class="pill" id="saveM">SAVE MEMORIESS</button></div>
+  <div id="yt"></div>
+  <div class="strip wide"><div class="walk" id="walkTop"></div></div>
+  <div class="strip"><div class="walk" id="walk"></div></div>
+</section>
+<div class="hide" id="zoom"><img alt="Memory"><p>TAP TO CLOSEU</p></div>
+<div class="tulips" id="tulips"></div>
+
+<script>
+// YOUR LETTER (keep it between the two backticks)
+const MESSAGE = `MERRYY CHRISTMASUUS!!! MY LOVELTT BONN MY CHEERFUL BWABYY KWOO
+
+ITS OURR 3RD CHRISTMAS PARTYY TOGETHER MY BABY, FROM THE TIME YOU GAVE MEE MY SEALLY TO RIGHT NOWSIES MY BEYBLADE HELICOPTER OH MY LOVE, AND EACH DECEMBER PASSES BY I ALWAYS KEEP FALLING IN LOVEE WITH YOU JHD MY BABY, AS YOU FALL IN LOVE MORESIES TO ME, ALTHOUGH WE WENT THROUGH SO MUCHIES DOWNS, WE ARE GROWING SO MUCHIESS ON THE UPPSIES IN THE END WE'RE STILL HERESIS MY BABY, MANY MOMENTS WITH YOUU I ALWAYS ENJOY MY BABY THE LITTLEST TO BIGGEST MY BABYY, MANAYGON KO DIRA MY BABYY ARGAO JRHEHEDHS I MISS YOU NY LOVE AND I LOVE TO SPEND THIS CHRISTMAS WITH YOU MY BONN KWOO AND FOR GOD GO BLESS US A NEW YEAR PADUNG AS THIS YEAR WITH YOU MAKES ME JUST AS HAPPY MY BABYY MY LOVE IM ALWAYS GRATEFUL TO HAVR YOU MY BABYY, THE THNGS WE DO, FHE THINFS WE HAVE, THE MOMENTS WE BOTH SHARE AND MEMORIES NA ATO E REMINISCE MANY THINGS ATO NA LEARN OG DAGHAN OG SITUATIONS AND CHALLENGES NA ABOT NATO, WE TEND TO BE UPSET, SAD, HURT OR HAPPY JOYFUL IN THE END WE DO IT TOGETHER MY BABYY I AS IN LOVE NA VERY LOVE NA GRBAINGSIES LOVE YOU SO MUCHIES MY BONN MY BQBAY KWO, AROUND US SO MUCHIES HAS BEEN HAPPENING YET WE STAY STRONG AND KEEP ON DEVELOPING WITH EACHOTHERSISIESS, IM PROUD OF US MY BABYY KWO AND IM PROUDSIES OF YOU MY LOVE MANY MOREISS MOMENTS FOR USNFO COME MY BABY, AS DAYS PAST MY LOVE LETS ALWAWYS WISH NOT JUST WISH BUT PRAY NI GOD MY LOVE TO KEEP ON GROWING TO KEEP ON NURTING MY BABY, TO LOVE ONE ANOTHER ALWAYS AS MANY EVENTS AND DAYS COME TOWARDS US MY LOVE EITHER GOOD RO BAD DAYS LETS ALWAYS MAKE IT OUT TOGETHER MY BABY WAKAY CHOICE MWAHWAHH!! STILL I MISS YOU MY LOVE AND EACH DAYSIES WE WILL ONLY BE GETTING CLOSER AND MORE CONNECTED MY BONN KWO, WE CAN DO THIS MY BABY KAYA NATINN AS GOD WILL GUIDE US PROPERLY AND MAKE HIM PROUD MY BON THIS CHRISTAMS AND FOLLOWING DAYS TO REAHC OUR DREAMS AND ACHEIEVEMENTS AHEAD OF US MY LOVE TO GIVE EACHTOEHRSIES THE LOVE WE BOTH DESERVE AND THE FEELING OF LONG EVER FOREVER LASTING LOVE WITH ONE ANOTHER LETS ALWAYS STAY STRONG MY BON KWOO KAYA NATIN MY BABY`;
+
+const YOUTUBE = "https://youtu.be/MkH_Gx2b5BY?si=f4Zc1NvWyovp0ECI";
+const SONG_FILE = "Maki Dilaw Official Lyric Video.mp3";
+
+// YOUR PHOTOS
+const memories = [
+  {src: "love1.jpg", text: "1ST CHRISTMASUU"},
+  {src: "love2.jpg", text: "1ST MAJORETTEE"},
+  {src: "love3.jpg", text: "2ND CHRISTMASUU"},
+  {src: "love4.jpg", text: "2ND MAJORETEE?!"},
+  {src: "photo5.jpg", text: "3RD CHRISTMASU/MAJORETTE"}
+];
+const landscapes = [1,2,3,4,5].map(n => ({src: `wide${n}.jpg`, text: `Moment ${n}`}));
+
+const CODE = "0424";
+let entry = "", frame;
+const $ = id => document.getElementById(id);
+const dots = document.querySelectorAll(".dot");
+const draw = () => dots.forEach((d, i) => d.classList.toggle("on", i < entry.length));
+
+function press(k) {
+  if (entry.length >= 4) return;
+  entry = k === "⌫" ? entry.slice(0, -1) : entry + k;
+  $("msg").textContent = "";
+  draw();
+  if (entry.length === 4) setTimeout(check, 250);
+}
+function check() {
+  if (entry === CODE) {
+    $("lock").classList.add("hide");
+    $("gift").classList.remove("hide");
+    play();
+  } else {
+    $("msg").textContent = "Wrong code, try again";
+    $("lock").classList.add("shake");
+    setTimeout(() => $("lock").classList.remove("shake"), 400);
+    entry = "";
+    draw();
+  }
+}
+["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(k => {
+  const el = document.createElement(k ? "button" : "span");
+  el.textContent = k;
+  if (k) el.onclick = () => press(k);
+  if (k === "⌫") el.setAttribute("aria-label", "Delete");
+  $("pad").appendChild(el);
+});
+document.addEventListener("keydown", e => {
+  if (/^\d$/.test(e.key)) press(e.key);
+  if (e.key === "Backspace") press("⌫");
+});
+
+const colors = ["#e91e63", "#ff80ab", "#c2185b", "#fff"];
+for (let i = 0; i < 9; i++) {
+  const t = document.createElement("div");
+  t.className = "tulip";
+  t.style.setProperty("--c", colors[i % 4]);
+  $("tulips").appendChild(t);
+}
+for (let i = 0; i < 44; i++) {
+  const s = document.createElement("span");
+  s.className = i < 30 ? "snow" : "snow gift";
+  if (i < 30) s.textContent = "❄";
+  s.style.left = Math.random() * 95 + "vw";
+  s.style.animationDuration = 6 + Math.random() * 8 + "s";
+  s.style.animationDelay = -Math.random() * 14 + "s";
+  document.body.appendChild(s);
+}
+
+function play() {
+  cancelAnimationFrame(frame);
+  $("next").classList.add("hide");
+  document.querySelectorAll(".photo").forEach(e => e.remove());
+  const w = innerWidth, h = innerHeight, path = $("path");
+  const bottom = h - 70, top = $("gift").querySelector("h1").offsetHeight + Math.min(h*.1, 110), d = bottom - top;
+  path.setAttribute("d", `M ${w*.2} ${bottom} C ${w*1.05} ${bottom}, ${w*.95} ${bottom-d*.45}, ${w*.5} ${bottom-d*.5} C ${w*.05} ${bottom-d*.55}, ${-w*.05} ${top}, ${w*.8} ${top}`);
+  const len = path.getTotalLength();
+  path.style.strokeDasharray = len;
+  let shown = 0, start;
+  function step(now) {
+    start ??= now;
+    const t = Math.min((now - start) / 9000, 1);
+    path.style.strokeDashoffset = len * (1 - t);
+    const pt = path.getPointAtLength(len * t);
+    $("head").setAttribute("cx", pt.x);
+    $("head").setAttribute("cy", pt.y);
+    while (shown < memories.length && t >= (shown + .5) / memories.length) addPhoto(shown++, path, len);
+    if (t < 1) frame = requestAnimationFrame(step);
+    else $("next").classList.remove("hide");
+  }
+  frame = requestAnimationFrame(step);
+}
+function addPhoto(i, path, len) {
+  const m = memories[i];
+  const pt = path.getPointAtLength(len * (i + .5) / memories.length);
+  const card = document.createElement("figure");
+  card.className = "photo";
+  card.style.left = Math.max(innerWidth*.18, Math.min(innerWidth*.82, pt.x)) + "px";
+  card.style.top = pt.y + "px";
+  card.style.setProperty("--r", (i % 2 ? 6 : -6) + "deg");
+  const pic = document.createElement("div");
+  pic.textContent = "📷";
+  const img = new Image();
+  img.onload = () => { pic.textContent = ""; pic.style.backgroundImage = `url("${m.src}")`; };
+  img.src = m.src;
+  card.append(pic, m.text);
+  $("gift").appendChild(card);
+}
+$("replay").onclick = play;
+
+const ring = (n, shape) => Array.from({length:n}, (_, i) => `<g transform="rotate(${i*360/n})">${shape}</g>`).join("");
+const oval = (cy, rx, ry, c) => `<ellipse cy="${cy}" rx="${rx}" ry="${ry}" fill="${c}" stroke="#c2477a" stroke-width=".7"/>`;
+const dot = (r, c, y=0) => `<circle cy="${y}" r="${r}" fill="${c}"/>`;
+const flowers = {
+  tulip: `<path d="M-22-22L-10-8 0-30 10-8 22-22Q28 26 0 26T-22-22Z" fill="#ff6fa5"/><path d="M0-30Q18 0 0 26Q-18 0 0-30Z" fill="#ff8fbb"/>`,
+  carnation: ring(14, dot(10,"#f48fb1",-20)) + ring(10, dot(9,"#f8a5c2",-11)) + dot(10,"#ec6a9c"),
+  peony: ring(9, oval(-20,15,18,"#f8bbd0")) + ring(7, oval(-12,11,13,"#f48fb1")) + ring(5, oval(-5,7,9,"#f06292")),
+  lily: ring(6, `<path d="M0 0Q-15-18 0-38Q15-18 0 0Z" fill="#ffc1da" stroke="#e05a8c"/>`) + ring(6, `<path d="M0 0V-17" stroke="#a0522d"/>` + dot(2.5,"#a0522d",-18)),
+  sunflower: ring(18, oval(-27,6,15,"#ffca28")) + dot(18,"#6d4023") + dot(10,"#4e2a14"),
+  calla: `<path d="M0 30Q-30 0-22-28Q4-14 26-34Q28 8 0 30Z" fill="#f579ad"/><path d="M0 18Q-6-4 4-20" stroke="#ffd54f" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+  daisy: ring(14, oval(-17,4.5,12,"#ffb6d0")) + dot(8,"#ffd54f")
+};
+const spots = [["lily",125,235],["calla",180,200],["tulip",235,205],["lily",285,240],["daisy",95,290],["peony",150,270],["sunflower",213,258],["carnation",272,292],["daisy",313,300],["tulip",120,330],["carnation",180,322],["peony",240,328],["calla",290,340]];
+function present(x, y, w, c, delay) {
+  return `<g transform="translate(${x} ${y})"><g class="grow" style="animation-delay:${delay}s"><rect y="${-w}" width="${w}" height="${w}" rx="4" fill="${c}"/><path d="M${w/2} 0V${-w}M0 ${-w/2}H${w}" stroke="#fff" stroke-width="7"/><path d="M${w/2} ${-w}q-22-22-18-2t18 2q22-22 18-2t-18 2" fill="none" stroke="#fff" stroke-width="4"/></g></g>`;
+}
+function buildScene() {
+  let tree = `<g transform="translate(58 560)"><g class="grow" style="animation-delay:.3s"><rect x="-9" y="-30" width="18" height="30" fill="#6d4023"/>`;
+  [[62,-25],[50,-85],[38,-140]].forEach(([w,y]) => tree += `<path d="M${-w} ${y}L0 ${y-95}L${w} ${y}Z" fill="#2e7d52"/>`);
+  [[-30,-45],[22,-60],[-12,-100],[20,-120],[-8,-165],[8,-190],[36,-38]].forEach(([x,y],i) => tree += `<circle cx="${x}" cy="${y}" r="6" fill="${i%2?"#ff80ab":"#ffd54f"}"/>`);
+  tree += `<text y="-228" text-anchor="middle" font-size="34" fill="#ffd54f">★</text></g></g>`;
+  let b = `<g id="bouquet"><path d="M55 280L200 590L345 280Q200 390 55 280Z" fill="#f7a8c6"/>`;
+  spots.forEach(([n,x,y]) => b += `<path d="M${x} ${y}Q${x} 400 200 480" stroke="#2e7d52" stroke-width="5" fill="none"/>`);
+  spots.forEach(([n,x,y],i) => b += `<g transform="translate(${x} ${y})"><g class="grow" style="animation-delay:${1.6+i*.25}s">${flowers[n]}</g></g>`);
+  b += `<path d="M68 310Q150 370 235 455L200 590Z" fill="#ffc4da"/><path d="M332 310Q250 370 165 455L200 590Z" fill="#ffb3cf"/>`;
+  [[68,310,235,455],[332,310,165,455]].forEach(([x1,y1,x2,y2]) => {
+    for (let i = 0; i <= 14; i++) {
+      const t = i/14, c = x1 < 200 ? 150 : 250;
+      const x = (1-t)*(1-t)*x1 + 2*(1-t)*t*c + t*t*x2, y = (1-t)*(1-t)*y1 + 2*(1-t)*t*370 + t*t*y2;
+      b += `<circle cx="${x}" cy="${y}" r="9" fill="#fff0f6"/><circle cx="${x}" cy="${y}" r="3" fill="#f48fb1"/>`;
+    }
+  });
+  b += `<g transform="translate(200 470)" fill="#e91e63" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"><path d="M-6 5L-42 85L-22 80L-12 95L6 8ZM6 5L42 85L22 80L12 95L-6 8Z"/><path d="M0 0C-30-45-75-25-60 0S-20 22 0 0C30-45 75-25 60 0S20 22 0 0Z"/><circle r="12"/></g></g>`;
+  const env = `<g transform="translate(305 180) rotate(12)"><g class="grow" id="mini" style="animation-delay:5s;cursor:pointer"><rect x="-60" y="-40" width="120" height="80" rx="5" fill="#fff0f6" stroke="#c2185b" stroke-width="3"/><path d="M-60-38L0 8 60-38" fill="none" stroke="#c2185b" stroke-width="3"/><text y="18" text-anchor="middle" font-size="24">💌</text></g></g>`;
+  $("scene").innerHTML = tree + env + b + present(285,575,65,"#e91e63",.8) + present(338,578,48,"#ff80ab",1.2) + present(96,585,44,"#f06292",1.6);
+  $("mini").onclick = () => $("letter").classList.remove("hide");
+}
+function fireworks() {
+  const cv = $("fw"), g = cv.getContext("2d");
+  cv.width = innerWidth; cv.height = innerHeight;
+  let bits = [], last = 0;
+  (function tick(now = 0) {
+    if (now - last > 700) {
+      last = now;
+      const x = Math.random()*cv.width, y = Math.random()*cv.height*.55;
+      const c = ["#ff80ab","#ffd54f","#fff","#ff4081"][Math.floor(Math.random()*4)];
+      for (let i = 0; i < 40; i++) {
+        const a = i/40*6.283, v = 1 + Math.random()*2;
+        bits.push({x, y, dx: Math.cos(a)*v, dy: Math.sin(a)*v, life: 1, c});
+      }
+    }
+    g.clearRect(0, 0, cv.width, cv.height);
+    bits = bits.filter(b => b.life > 0);
+    bits.forEach(b => {
+      b.x += b.dx; b.y += b.dy; b.dy += .02; b.life -= .012;
+      g.globalAlpha = Math.max(b.life, 0); g.fillStyle = b.c;
+      g.fillRect(b.x, b.y, 3, 3);
+    });
+    requestAnimationFrame(tick);
+  })();
+}
+$("next").onclick = () => {
+  cancelAnimationFrame(frame);
+  $("gift").classList.add("hide");
+  $("finale").classList.remove("hide");
+  buildScene();
+  fireworks();
+};
+
+let step = 0;
+$("hint").textContent = "TAPP LETTERR HERESIES I MISS YOU MY BABY";
+$("env").onclick = () => {
+  if (step === 0) {
+    $("env").classList.add("open");
+    $("paper").textContent = "MERRYY CHRISTMAS MY BABY!! READ LETTER! 💌";
+    $("hint").textContent = "EHHEHHE BALIK READ TAP THIS";
+  } else if (step === 1) {
+    $("env").classList.add("read");
+    $("paper").textContent = MESSAGE;
+    $("hint").textContent = "";
+    $("actions").classList.remove("hide");
+  }
+  step++;
+};
+
+function save(canvas, name) {
+  const a = document.createElement("a");
+  a.href = canvas.toDataURL("image/png");
+  a.download = name;
+  a.click();
+}
+function blank(w, h, color) {
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  g.fillStyle = color; g.fillRect(0, 0, w, h);
+  return [c, g];
+}
+$("saveB").onclick = () => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 100 400 500" width="1200" height="1500">${$("bouquet").outerHTML}</svg>`;
+  const img = new Image();
+  img.onload = () => { const [c, g] = blank(1200, 1500, "#ffe4ef"); g.drawImage(img, 0, 0); save(c, "bouquet.png"); };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+};
+$("saveL").onclick = () => {
+  const font = "600 36px Nunito, sans-serif";
+  const m = document.createElement("canvas").getContext("2d");
+  m.font = font;
+  const lines = [];
+  MESSAGE.split("\n").forEach(para => {
+    let line = "";
+    para.split(" ").forEach(word => {
+      if (line && m.measureText(line + word).width > 840) { lines.push(line); line = ""; }
+      line += word + " ";
+    });
+    lines.push(line);
+  });
+  const [c, g] = blank(1000, lines.length * 54 + 160, "#fffdf8");
+  g.fillStyle = "#5c0f30"; g.font = font;
+  lines.forEach((l, i) => g.fillText(l, 80, 110 + i * 54));
+  save(c, "letter.png");
+};
+
+// SONG: YouTube when online, your MP3 when opened as a file, Jingle Bells if neither loads
+const ytId = (YOUTUBE.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/) || [])[1];
+const useYT = ytId && location.protocol !== "file:";
+const ytSend = func => document.querySelector("#yt iframe")?.contentWindow.postMessage(JSON.stringify({event:"command", func, args:[]}), "*");
+const audio = new Audio(SONG_FILE);
+audio.loop = true;
+let ac, timer, playing = false;
+function jingle() {
+  ac ??= new AudioContext();
+  ac.resume();
+  const hz = {C:262, D:294, E:330, F:349, G:392};
+  let t = ac.currentTime + .1;
+  "E E E- E E E- E G C D E--- F F F F F E E E E D D E D- G-".split(" ").forEach(n => {
+    const len = .28 * n.length, o = ac.createOscillator(), v = ac.createGain();
+    o.frequency.value = hz[n[0]] * 2;
+    o.type = "triangle";
+    v.gain.setValueAtTime(.2, t);
+    v.gain.exponentialRampToValueAtTime(.001, t + len);
+    o.connect(v).connect(ac.destination);
+    o.start(t); o.stop(t + len);
+    t += len;
+  });
+  timer = setTimeout(jingle, (t - ac.currentTime) * 1000);
+}
+function stopMusic() {
+  ytSend("pauseVideo"); audio.pause(); clearTimeout(timer); ac?.close(); ac = null; playing = false;
+}
+function startMusic() {
+  stopMusic(); playing = true;
+  $("playBtn").textContent = "STOPP PAUSE";
+  if (useYT) {
+    if ($("yt").firstChild) ytSend("playVideo");
+    else $("yt").innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}&enablejsapi=1&playsinline=1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="Our song"></iframe>`;
+    return;
+  }
+  audio.play().catch(() => { if (playing) jingle(); });
+}
+$("playBtn").onclick = () => {
+  if (playing) { stopMusic(); $("playBtn").textContent = "PLAYY"; }
+  else startMusic();
+};
+
+document.addEventListener("click", e => {
+  const card = e.target.closest(".photo, .walk figure");
+  if (!card) return;
+  const url = card.querySelector("div").style.backgroundImage.slice(5, -2);
+  if (!url) return;
+  $("zoom").querySelector("img").src = url;
+  $("zoom").classList.remove("hide");
+});
+$("zoom").onclick = () => $("zoom").classList.add("hide");
+
+$("toMusic").onclick = () => {
+  $("letter").classList.add("hide");
+  $("finale").classList.add("hide");
+  $("music").classList.remove("hide");
+  const fill = (id, list) => {
+    const cards = list.map(m => `<figure><div style="background-image:url('${m.src}')"></div>${m.text}</figure>`).join("");
+    $(id).innerHTML = cards + cards;
+  };
+  fill("walkTop", landscapes);
+  fill("walk", memories);
+  startMusic();
+};
+$("back").onclick = () => {
+  stopMusic();
+  $("yt").innerHTML = "";
+  $("music").classList.add("hide");
+  $("finale").classList.remove("hide");
+  $("letter").classList.remove("hide");
+};
+
+// Saves all loaded photos as one collage picture
+$("saveM").onclick = async () => {
+  const all = [...memories, ...landscapes];
+  const imgs = (await Promise.all(all.map(m => new Promise(done => {
+    const img = new Image();
+    img.onload = () => done({img, text: m.text});
+    img.onerror = () => done(null);
+    img.src = m.src;
+  })))).filter(Boolean);
+  if (!imgs.length) return alert("Add your photos first.");
+  const [c, g] = blank(1000, Math.ceil(imgs.length / 2) * 450 + 40, "#ffd1e3");
+  imgs.forEach(({img, text}, i) => {
+    const x = 30 + (i % 2) * 490, y = 30 + Math.floor(i / 2) * 450;
+    g.fillStyle = "#fff"; g.fillRect(x, y, 450, 420);
+    const k = Math.min(420 / img.width, 350 / img.height), w = img.width * k, h = img.height * k;
+    g.drawImage(img, x + (450 - w) / 2, y + 15 + (350 - h) / 2, w, h);
+    g.fillStyle = "#5c0f30"; g.font = "600 28px Nunito, sans-serif"; g.textAlign = "center";
+    g.fillText(text, x + 225, y + 400, 430);
+  });
+  try { save(c, "memories.png"); }
+  catch { alert("The browser blocked saving. Embed the photos as data:image text, or put the page online."); }
+};
+</script>
+</body>
+</html>
